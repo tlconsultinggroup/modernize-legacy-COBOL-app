@@ -28,23 +28,11 @@ Do not treat `demo-reference/` as the live artifact workspace. Use it only as op
 
 ## Required Outputs
 
-Planning outputs:
+Planning outputs (Phase 1 only):
 
 - `/.migration/architecture/CURRENT_STATE_OVERVIEW.md`
-- `/.migration/architecture/BUSINESS_RULES.md`
 - `/.migration/architecture/DATA_FLOW.md`
-- `/.migration/architecture/CURRENT_STATE_TEST_PLAN.md`
-- `/.migration/master-modernization-brief.md`
-
-Analysis outputs:
-
-- `/.migration/analysis/MODERNIZATION_PLAN_ANALYSIS.md`
-- `/.migration/analysis/MODERNIZATION_BACKLOG.md`
-- `/.migration/analysis/TARGET_ARCHITECTURE.md`
-
-Slice outputs:
-
-- `/.migration/slices/*.md`
+- `/.migration/architecture/BUSINESS_RULES.md`
 
 ## Operating Rules
 
@@ -71,14 +59,13 @@ Checklist:
 
 ### `generate-current-state-docs`
 
-Create or refresh the planning artifacts using the discovered behavior.
+Create or refresh the Phase 1 planning artifacts using the discovered behavior.
 
 Minimum content expectations:
 
 - `CURRENT_STATE_OVERVIEW.md`: application purpose, modules, runtime flow, known constraints
-- `BUSINESS_RULES.md`: plain-language rules with evidence from the COBOL
 - `DATA_FLOW.md`: state ownership, read/write paths, and interaction diagrams
-- `CURRENT_STATE_TEST_PLAN.md`: stakeholder-friendly scenarios preserving current behavior
+- `BUSINESS_RULES.md`: plain-language rules with evidence from the COBOL
 
 ### `analyze-modernization`
 

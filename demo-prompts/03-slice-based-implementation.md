@@ -6,6 +6,32 @@ Use the approved slice briefs from phase 2, then have `@engineer` implement one 
 
 ## Prompt to Use
 
+We can use -engineer help to get a list of available commands
+
+Usage Examples:
+```text
+@engineer implement-slice --slice-name "01-shared-domain-model"
+```
+
+or more naturally:
+```text
+@file:engineer.yml Implement the .migration/slices/01-shared-domain-model.md
+```
+
+## What this does:
+✅ Read all context files (defined in context: section of engineer.yml)
+✅ Create Node.js project structure
+✅ Install dependencies (npm install)
+✅ Implement the approved slice code
+✅ Generate comprehensive tests
+✅ Run tests and verify coverage
+✅ Create implementation log in logs
+✅ Update slice status (APPROVED → COMPLETE)
+✅ Update master brief
+✅ Update documentation (README)
+
+Or use 
+
 ```text
 @engineer Implement the approved modernization slice using the planner artifacts and repository instructions.
 

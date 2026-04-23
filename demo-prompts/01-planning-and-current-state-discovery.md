@@ -6,6 +6,11 @@ Use `@planner` to understand the COBOL app and create trusted current-state arti
 
 ## Prompt to Use
 
+```
+>> @planner discover-current-state
+>> @planner generate-current-state-docs
+```
+
 ```text
 @planner Discover the current state of this COBOL accounting application and create the phase 1 planning artifacts in /.migration.
 

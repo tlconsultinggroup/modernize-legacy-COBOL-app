@@ -7,6 +7,17 @@ Turn the planner outputs into an executable modernization plan, migration waves,
 ## Prompt to Use
 
 ```text
+@file:planner.yml Analyze the current planning artifacts and 
+create Phase 2 analysis deliverables plus implementation slices.
+```
+
+```text
+Mark SLICE-01 as ready for implementation.
+```
+
+OR
+
+```text
 Use the prompt file .github/prompts/analyze-modernization.prompt.md and the current planning artifacts in /.migration to produce the phase 2 analysis deliverables.
 
 Read:

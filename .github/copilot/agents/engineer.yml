@@ -27,11 +27,31 @@ commands:
         required: true
         type: "string"
   - name: "prepare-pr"
-    description: "Summarize the implementation, tests, risks, and rollout notes for a PR."
+    description: "Summarize the implementation for PR OR create actual GitHub PR if --create flag is used."
     parameters:
       - name: "slice-name"
         description: "Slice name"
         required: true
+        type: "string"
+      - name: "create"
+        description: "Create actual GitHub PR using MCP (default: false, just generate summary)"
+        required: false
+        type: "boolean"
+      - name: "base-branch"
+        description: "Base branch to merge into (default: main)"
+        required: false
+        type: "string"
+      - name: "draft"
+        description: "Create as draft PR (default: false)"
+        required: false
+        type: "boolean"
+      - name: "owner"
+        description: "GitHub repository owner (e.g., tlconsultinggroup)"
+        required: false
+        type: "string"
+      - name: "repo"
+        description: "GitHub repository name (e.g., modernize-legacy-cobol-app)"
+        required: false
         type: "string"
   - name: "address-review"
     description: "Apply review feedback while preserving the approved slice scope."

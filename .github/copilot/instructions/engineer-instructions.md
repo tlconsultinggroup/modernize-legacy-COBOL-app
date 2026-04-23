@@ -59,14 +59,88 @@ If validation cannot run, explain why and list the exact missing prerequisites.
 
 ### `prepare-pr`
 
+**Default behavior (--create=false):** Generate PR summary
+
 Summarize:
 
-- preserved behaviors
-- files changed
-- tests run
-- known risks
-- follow-up work
-- rollout notes
+- preserved behaviors (reference BR-XXX from BUSINESS_RULES.md)
+- files changed (production code, tests, documentation)
+- tests run (results, coverage metrics)
+- known risks (deviations, limitations, technical debt)
+- follow-up work (items deferred to future slices)
+- rollout notes (deployment considerations, breaking changes)
+
+**Enhanced behavior (--create=true):** Create GitHub PR using MCP
+
+Workflow:
+
+1. Validate required parameters (owner, repo, slice-name)
+2. Generate feature branch name: `slice/<slice-id>-<slice-name-kebab>`
+3. Create branch from base using `mcp_github_create_branch`
+4. Collect all changed files from implementation (read from filesystem)
+5. Push files to branch using `mcp_github_push_files` with commit message
+6. Generate PR title: `SLICE-XX: <Slice Name>`
+7. Generate PR body with all summary sections
+8. Create PR using `mcp_github_create_pull_request`
+9. Output PR URL and number
+
+Commit message format:
+```
+SLICE-XX: <Slice Title>
+
+- <Key change 1>
+- <Key change 2>
+- <Key change 3>
+```
+
+PR body format:
+```markdown
+# SLICE-XX: <Slice Name>
+
+## Overview
+<Brief description from slice spec>
+
+## Preserved Behaviors
+- ✅ BR-XXX: <Description> (MANDATORY/ADVISORY)
+
+## Files Changed
+**Production Code:**
+- path/to/file.js (new/modified, X lines)
+
+**Tests:**
+- path/to/test.js (new, X tests)
+
+**Documentation:**
+- path/to/doc.md (updated)
+
+## Test Results
+✅ X/X tests passing
+✅ X% coverage
+
+## Known Risks
+⚠️ <Risk description> (LOW/MEDIUM/HIGH)
+
+## Follow-up Work
+- SLICE-XX: <Next slice> (dependencies met/blocked)
+
+## Documentation
+- Implementation log: .migration/logs/<slice-name>.log.md
+- Slice spec: .migration/slices/<slice-name>.md
+
+**Ready for review.**
+```
+
+Default parameters:
+- base-branch: "main"
+- draft: false
+- owner: Extract from git remote or use "tlconsultinggroup"
+- repo: Extract from git remote or use "modernize-legacy-cobol-app"
+
+Error handling:
+- If GitHub MCP unavailable, fall back to summary-only mode
+- If branch already exists, prompt user or use existing branch
+- If files already pushed, skip push step
+- Document any failures in output
 
 ### `address-review`
 

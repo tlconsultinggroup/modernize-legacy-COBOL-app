@@ -8,6 +8,9 @@ Use `@planner` to understand the COBOL app and create trusted current-state arti
 
 ```
 >> @planner discover-current-state
+```
+
+```
 >> @planner generate-current-state-docs
 ```
 

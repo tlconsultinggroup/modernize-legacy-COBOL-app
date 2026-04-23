@@ -1,0 +1,70 @@
+name: "planner"
+description: "Planning agent for documenting the COBOL system, generating modernization artifacts, and preparing slice briefs for a Node.js migration."
+version: "2.0.0"
+instructions: "/.github/copilot/instructions/planner-instructions.md"
+
+tools:
+  - read
+  - search
+  - edit
+  - vscode
+  - agent
+
+commands:
+  - name: "discover-current-state"
+    description: "Inspect COBOL entry points, calls, state handling, and user-visible capabilities."
+  - name: "generate-current-state-docs"
+    description: "Generate CURRENT_STATE_OVERVIEW, BUSINESS_RULES, DATA_FLOW, and CURRENT_STATE_TEST_PLAN."
+  - name: "analyze-modernization"
+    description: "Generate target architecture notes, migration waves, risks, and implementation backlog."
+  - name: "break-into-slices"
+    description: "Create approved modernization slices and a master brief for handoff to implementation."
+  - name: "approve-slice"
+    description: "Mark a slice ready for implementation and capture the acceptance criteria."
+    parameters:
+      - name: "slice-name"
+        description: "Approved slice name"
+        required: true
+        type: "string"
+  - name: "update-slice-status"
+    description: "Update the status of a slice in the master modernization brief."
+    parameters:
+      - name: "slice-name"
+        description: "Slice name"
+        required: true
+        type: "string"
+      - name: "status"
+        description: "PLANNED, APPROVED, IN_PROGRESS, BLOCKED, COMPLETE"
+        required: true
+        type: "string"
+  - name: "handoff-to-engineer"
+    description: "Summarize the context that the engineer agent must consume for the selected slice."
+    parameters:
+      - name: "slice-name"
+        description: "Slice name"
+        required: true
+        type: "string"
+  - name: "help"
+    description: "List planner commands and expected artifacts."
+
+context:
+  - "/.github/copilot/context-manifest.yml"
+  - "/README.md"
+  - "/TESTPLAN.md"
+  - "/main.cob"
+  - "/operations.cob"
+  - "/data.cob"
+  - "/.migration/master-modernization-brief.md"
+  - "/.migration/architecture/**/*.md"
+  - "/.migration/analysis/**/*.md"
+  - "/.migration/slices/**/*.md"
+
+metadata:
+  author: "Modernization Team"
+  created: "2026-04-22"
+  tags:
+    - "planner"
+    - "cobol"
+    - "nodejs"
+    - "modernization"
+    - "legacy-discovery"

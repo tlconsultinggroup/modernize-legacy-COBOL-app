@@ -1,0 +1,198 @@
+version: "2.0"
+
+project:
+  name: "modernize-legacy-cobol-app"
+  display_name: "Modernize Legacy COBOL App"
+  description: "Demo repository for understanding a simple COBOL accounting system, planning a modernization, and migrating it to a Node.js CLI application."
+  modernization_goal: "Preserve current business behavior, translate it into reusable artifacts, implement Node.js slices incrementally, verify parity, and move changes through normal GitHub flow."
+
+repositories:
+  source:
+    owner: "continuous-copilot"
+    name: "modernize-legacy-cobol-app"
+    source_directory: "/"
+    language: "COBOL"
+    language_version: "GnuCOBOL-compatible"
+    build_tool: "cobc"
+    framework: "Interactive CLI accounting demo"
+  target:
+    owner: "continuous-copilot"
+    name: "modernize-legacy-cobol-app"
+    target_directory: "/node-accounting-app"
+    language: "JavaScript"
+    language_version: "Node.js 20+"
+    build_tool: "npm"
+    framework: "Node.js CLI application"
+
+phase_model:
+  - name: "Planning and Current-State Discovery"
+    goal: "Understand the legacy COBOL application and capture trusted current-state artifacts."
+  - name: "Modernization Analysis and Backlog Creation"
+    goal: "Turn discovery artifacts into an executable target architecture, migration waves, and backlog."
+  - name: "Slice-Based Implementation"
+    goal: "Implement approved slices in Node.js with narrow scope and clear handoffs."
+  - name: "Behavior Validation and Testing"
+    goal: "Verify business-rule parity with unit, integration, and scenario-based checks."
+  - name: "Delivery and Release"
+    goal: "Move tested changes through PR, review, merge, and rollout documentation."
+  - name: "Maintenance and Continuous Improvement"
+    goal: "Use Copilot-assisted review and issue work to keep the modernized system healthy."
+
+artifact_chain:
+  planning:
+    - "/.migration/architecture/CURRENT_STATE_OVERVIEW.md"
+    - "/.migration/architecture/BUSINESS_RULES.md"
+    - "/.migration/architecture/DATA_FLOW.md"
+    - "/.migration/architecture/CURRENT_STATE_TEST_PLAN.md"
+    - "/.migration/master-modernization-brief.md"
+  analysis:
+    - "/.migration/analysis/MODERNIZATION_PLAN_ANALYSIS.md"
+    - "/.migration/analysis/MODERNIZATION_BACKLOG.md"
+    - "/.migration/analysis/TARGET_ARCHITECTURE.md"
+  implementation:
+    - "/.migration/slices/*.md"
+    - "/.migration/logs/<slice-name>/"
+    - "/node-accounting-app/**"
+  validation:
+    - "/.migration/validation/TEST_VALIDATION_REPORT.md"
+  delivery:
+    - "/.migration/delivery/RELEASE_CHECKLIST.md"
+    - "/.migration/delivery/DEPLOYMENT_NOTES.md"
+  maintenance:
+    - "/.migration/maintenance/MAINTENANCE_BACKLOG.md"
+
+modernization_strategy:
+  style: "Hybrid capability slicing"
+  target_runtime: "Node.js"
+  migration_order:
+    - "Shared Domain Model"
+    - "State and Persistence"
+    - "Business Operations"
+    - "User Interaction Flow"
+    - "Cutover and Verification"
+  principles:
+    - "Treat the COBOL implementation as the source of truth for current behavior."
+    - "Generate current-state artifacts before implementation begins."
+    - "Modernize by approved slices instead of a single large rewrite."
+    - "Preserve business behavior before improving architecture."
+    - "Use parity-oriented tests to compare legacy and modern behavior."
+
+paths:
+  docs:
+    - "/README.md"
+    - "/TESTPLAN.md"
+  source:
+    - "/main.cob"
+    - "/operations.cob"
+    - "/data.cob"
+  target:
+    - "/node-accounting-app/**"
+  repo_instructions:
+    - "/.github/copilot-instructions.md"
+    - "/.github/instructions/cobol-source.instructions.md"
+    - "/.github/instructions/node-implementation.instructions.md"
+    - "/.github/instructions/documentation-and-review.instructions.md"
+  prompts:
+    - "/.github/prompts/analyze-modernization.prompt.md"
+    - "/.github/prompts/implement-approved-slice.prompt.md"
+    - "/.github/prompts/generate-parity-tests.prompt.md"
+    - "/.github/prompts/prepare-release.prompt.md"
+    - "/.github/prompts/review-follow-up.prompt.md"
+  generated:
+    - "/.migration/master-modernization-brief.md"
+    - "/.migration/architecture/**/*.md"
+    - "/.migration/analysis/**/*.md"
+    - "/.migration/slices/**/*.md"
+    - "/.migration/logs/**"
+    - "/.migration/reviews/**"
+
+business_capabilities:
+  - name: "View Balance"
+    trigger: "Menu option 1"
+    source_programs:
+      - "main.cob"
+      - "operations.cob"
+      - "data.cob"
+  - name: "Credit Account"
+    trigger: "Menu option 2"
+    source_programs:
+      - "main.cob"
+      - "operations.cob"
+      - "data.cob"
+  - name: "Debit Account"
+    trigger: "Menu option 3"
+    source_programs:
+      - "main.cob"
+      - "operations.cob"
+      - "data.cob"
+  - name: "Exit Application"
+    trigger: "Menu option 4"
+    source_programs:
+      - "main.cob"
+
+risk_scoring_rules:
+  - pattern: "CALL"
+    points: 1
+    rationale: "Cross-program coupling becomes an explicit module boundary in Node.js."
+  - pattern: "PERFORM UNTIL"
+    points: 1
+    rationale: "Loop control must become explicit application flow."
+  - pattern: "DISPLAY / ACCEPT"
+    points: 1
+    rationale: "CLI interaction should be isolated behind adapters."
+  - pattern: "WORKING-STORAGE SECTION"
+    points: 2
+    rationale: "Shared mutable state needs ownership and boundary rules."
+  - pattern: "PIC 9(6)V99"
+    points: 2
+    rationale: "Decimal money handling must be modeled carefully."
+  - pattern: "EVALUATE"
+    points: 1
+    rationale: "Menu dispatch should map cleanly to an explicit router."
+
+testing:
+  source_of_truth:
+    - "/TESTPLAN.md"
+    - "/.migration/architecture/BUSINESS_RULES.md"
+    - "/.migration/architecture/CURRENT_STATE_TEST_PLAN.md"
+  validation_commands:
+    - "npm test"
+    - "npm run lint"
+    - "npm run start"
+  parity_expectations:
+    - "The initial balance starts at 1000.00."
+    - "Credit adds the entered amount to the stored balance."
+    - "Debit subtracts only when sufficient funds exist."
+    - "Invalid menu choices do not exit the app."
+    - "Exit sets the loop flag and prints a farewell message."
+
+delivery:
+  default_branch: "main"
+  pull_request_expectations:
+    - "One slice per PR when practical."
+    - "Summarize preserved behaviors and changed files."
+    - "Attach validation evidence and known gaps."
+  release_artifacts:
+    - "PR summary"
+    - "Release checklist"
+    - "Deployment notes"
+
+maintenance:
+  review_focus:
+    - "Behavior regressions against documented business rules"
+    - "Leaky coupling between CLI, domain, and persistence"
+    - "Missing tests for migrated scenarios"
+    - "Untracked follow-up work"
+  issue_labels:
+    - "modernization"
+    - "parity"
+    - "nodejs"
+    - "copilot"
+
+planning_outputs:
+  master_brief: "/.migration/master-modernization-brief.md"
+  slice_briefs_directory: "/.migration/slices"
+  architecture_directory: "/.migration/architecture"
+  analysis_directory: "/.migration/analysis"
+  logs_directory: "/.migration/logs"
+  reviews_directory: "/.migration/reviews"

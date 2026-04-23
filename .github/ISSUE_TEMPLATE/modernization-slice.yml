@@ -1,0 +1,32 @@
+name: Modernization slice
+description: Track work for one approved modernization slice.
+title: "[Slice] "
+labels:
+  - modernization
+body:
+  - type: input
+    id: slice
+    attributes:
+      label: Slice name
+      description: Name of the approved slice.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is in scope for this slice?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Copy the acceptance criteria from the slice brief.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: What tests or checks will prove parity?

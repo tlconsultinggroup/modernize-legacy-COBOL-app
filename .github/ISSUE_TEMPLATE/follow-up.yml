@@ -1,0 +1,24 @@
+name: Modernization follow-up
+description: Track review findings, deferred work, or maintenance items after migration slices.
+title: "[Follow-up] "
+labels:
+  - modernization
+  - copilot
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: Follow-up summary
+      description: What needs attention?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Why does this matter?
+  - type: textarea
+    id: next_steps
+    attributes:
+      label: Next steps
+      description: What should happen next?

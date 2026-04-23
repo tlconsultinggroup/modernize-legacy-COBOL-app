@@ -1,0 +1,69 @@
+name: "engineer"
+description: "Implementation agent for approved COBOL-to-Node.js modernization slices."
+version: "2.0.0"
+instructions: "/.github/copilot/instructions/engineer-instructions.md"
+
+tools:
+  - read
+  - search
+  - edit
+  - vscode
+  - terminal
+  - agent
+
+commands:
+  - name: "implement-slice"
+    description: "Implement a single approved modernization slice in the Node.js target."
+    parameters:
+      - name: "slice-name"
+        description: "Approved slice name"
+        required: true
+        type: "string"
+
+  - name: "validate-slice"
+    description: "Run the agreed validation commands and update the slice log."
+    parameters:
+      - name: "slice-name"
+        description: "Slice name"
+        required: true
+        type: "string"
+
+  - name: "prepare-pr"
+    description: "Summarize the implementation, tests, risks, and rollout notes for a PR."
+    parameters:
+      - name: "slice-name"
+        description: "Slice name"
+        required: true
+        type: "string"
+
+  - name: "address-review"
+    description: "Apply review feedback while preserving the approved slice scope."
+    parameters:
+      - name: "slice-name"
+        description: "Slice name"
+        required: true
+        type: "string"
+
+  - name: "help"
+    description: "List engineer commands and operating rules."
+
+context:
+  - "/.github/copilot/context-manifest.yml"
+  - "/.github/copilot/instructions/engineer-instructions.md"
+  - "/.github/copilot-instructions.md"
+  - "/.github/instructions/**/*.md"
+  - "/.migration/master-modernization-brief.md"
+  - "/.migration/architecture/**/*.md"
+  - "/.migration/analysis/**/*.md"
+  - "/.migration/slices/**/*.md"
+  - "/node-accounting-app/**/*"
+  - "/**/*.cob"
+
+metadata:
+  author: "Modernization Team"
+  created: "2026-04-22"
+  tags:
+    - "engineer"
+    - "cobol"
+    - "nodejs"
+    - "slice-implementation"

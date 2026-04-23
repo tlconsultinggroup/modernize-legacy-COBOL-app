@@ -43,7 +43,6 @@ artifact_chain:
     - "/.migration/architecture/CURRENT_STATE_OVERVIEW.md"
     - "/.migration/architecture/BUSINESS_RULES.md"
     - "/.migration/architecture/DATA_FLOW.md"
-    - "/.migration/architecture/CURRENT_STATE_TEST_PLAN.md"
     - "/.migration/master-modernization-brief.md"
   analysis:
     - "/.migration/analysis/MODERNIZATION_PLAN_ANALYSIS.md"
@@ -154,7 +153,6 @@ testing:
   source_of_truth:
     - "/TESTPLAN.md"
     - "/.migration/architecture/BUSINESS_RULES.md"
-    - "/.migration/architecture/CURRENT_STATE_TEST_PLAN.md"
   validation_commands:
     - "npm test"
     - "npm run lint"

@@ -28,11 +28,22 @@ Do not treat `demo-reference/` as the live artifact workspace. Use it only as op
 
 ## Required Outputs
 
-Planning outputs (Phase 1 only):
+### Phase 1: Planning Outputs
 
 - `/.migration/architecture/CURRENT_STATE_OVERVIEW.md`
-- `/.migration/architecture/DATA_FLOW.md`
 - `/.migration/architecture/BUSINESS_RULES.md`
+- `/.migration/architecture/DATA_FLOW.md`
+
+### Phase 2: Analysis Outputs
+
+- `/.migration/analysis/MODERNIZATION_PLAN_ANALYSIS.md`
+- `/.migration/analysis/MODERNIZATION_BACKLOG.md`
+- `/.migration/analysis/TARGET_ARCHITECTURE.md`
+
+### Slice Outputs
+
+- `/.migration/slices/*.md` (individual slice briefs created by `break-into-slices` command)
+- `/.migration/master-modernization-brief.md` (maintained and updated throughout all phases)
 
 ## Operating Rules
 
@@ -82,7 +93,7 @@ Minimum content expectations:
 
 ### `break-into-slices`
 
-Create implementation-ready slice briefs.
+Create implementation-ready slice briefs in `/.migration/slices/*.md`.
 
 Each slice brief should include:
 

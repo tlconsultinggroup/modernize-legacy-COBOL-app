@@ -14,7 +14,7 @@ commands:
   - name: "discover-current-state"
     description: "Inspect COBOL entry points, calls, state handling, and user-visible capabilities."
   - name: "generate-current-state-docs"
-    description: "Generate CURRENT_STATE_OVERVIEW, BUSINESS_RULES, DATA_FLOW, and CURRENT_STATE_TEST_PLAN."
+    description: "Generate CURRENT_STATE_OVERVIEW, BUSINESS_RULES and DATA_FLOW."
   - name: "analyze-modernization"
     description: "Generate target architecture notes, migration waves, risks, and implementation backlog."
   - name: "break-into-slices"

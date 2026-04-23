@@ -6,6 +6,18 @@ Package the validated slice for normal GitHub delivery flow.
 
 ## Prompt to Use
 
+### Just generate PR summary (current behavior)
+```text
+@engineer prepare-pr --slice-name "01-shared-domain-model"
+```
+
+### Create actual GitHub PR
+```text
+@engineer prepare-pr --slice-name "01-shared-domain-model" --create true
+```
+
+OR 
+
 ```text
 Use the prompt file .github/prompts/prepare-release.prompt.md and the migration artifacts to prepare GitHub delivery outputs for the implemented slice.
 

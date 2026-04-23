@@ -7,6 +7,11 @@ Generate or refine tests from preserved business behavior and record parity evid
 ## Prompt to Use
 
 ```text
+@file:engineer.yml validate-slice --slice-name "01-shared-domain-model"
+```
+OR
+
+```text
 Use the prompt file .github/prompts/generate-parity-tests.prompt.md to validate the migrated Node.js behavior against the preserved COBOL business rules.
 
 Read:

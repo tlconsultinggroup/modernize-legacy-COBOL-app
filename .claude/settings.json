@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "command": ".claude/hooks/block-cobol-edits.sh",
+        "description": "Block modification of baseline COBOL"
+      },
+      {
+        "command": ".claude/hooks/enforce-assessment-read-only.sh",
+        "description": "No application code modifications during assessment"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "command": "npm --prefix node-accounting-app test",
+        "description": "Run tests after implementation"
+      },
+      {
+        "command": ".claude/hooks/record-artifact-log.sh",
+        "description": "Record generated modernization artifacts"
+      },
+      {
+        "command": ".claude/hooks/validate-schema.sh",
+        "description": "Validate target-state schema"
+      }
+    ]
+  }
+}
